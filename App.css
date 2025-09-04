@@ -1,0 +1,264 @@
+body, html {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(to right, #74ebd5, #ACB6E5);
+  color: #333;
+  text-align: center;
+  padding: 2rem;
+}
+
+.App {
+  text-align: center;
+}
+
+.App-logo {
+  height: 40vmin;
+  pointer-events: none;
+}
+
+.App-header {
+  background-color: #282c34;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(10px + 2vmin);
+  color: white;
+}
+
+.App-link {
+  color: #61dafb;
+}
+
+.input-group {
+  position: relative;
+  margin-top: 1rem;
+}
+
+input {
+  padding: 0.5rem;
+  width: 70%;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+
+button {
+  background-color: #4facfe;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  margin-top: 0.5rem;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #00f2fe;
+}
+
+/* Suggestions List */
+.suggestions {
+  list-style: none;
+  padding: 0;
+  margin-top: 0.25rem;
+  background: rgb(120, 186, 192);
+  border-radius: 0.5rem;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  position: absolute;
+  width: 70%;
+  left: 0;
+  z-index: 10;
+}
+
+.suggestions li {
+  padding: 0.5rem;
+  cursor: pointer;
+}
+
+.suggestions li:hover {
+  background-color: #f0f0f0;
+}
+
+/* Card Styles */
+.card {
+  max-width: 400px;
+  margin: 4rem auto;
+  padding: 2rem;
+  text-align: center;
+  border-radius: 1rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  transition: background 0.5s ease;
+  color: white;
+  background: linear-gradient(to bottom, #83a4d4, #b6fbff);
+}
+
+/* Weather Themed Cards */
+.card.default {
+  background: linear-gradient(to bottom, #83a4d4, #b6fbff);
+}
+
+.card.sun {
+  background: linear-gradient(to top, #fddb92, #d1fdff);
+}
+
+.card.rain {
+  background: linear-gradient(to bottom, #2c3e50, #3498db);
+}
+
+.card.snow {
+  background: linear-gradient(to bottom, #e0eafc, #cfdef3);
+}
+
+.card.storm {
+  background: radial-gradient(#434343, #000000);
+}
+
+.card.wind {
+  background: linear-gradient(120deg, #c2e9fb, #a1c4fd);
+}
+
+.card.cloud {
+  background: linear-gradient(to top, #bdc3c7, #2c3e50);
+}
+
+.sun {
+  width: 100px;
+  height: 100px;
+  margin: 20px auto;
+  background: #FFD93B;
+  border-radius: 50%;
+  box-shadow: 0 0 20px 6px #FFD93B80;
+}
+
+.sun-ray {
+  position: absolute;
+  width: 6px;
+  height: 30px;
+  background: #FFD93B;
+  top: 10px;
+  left: 50%;
+  margin-left: -3px;
+  border-radius: 3px;
+  transform-origin: bottom center;
+  box-shadow: 0 0 8px 1px #FFD93B;
+}
+
+.sun-ray:nth-child(1) { transform: rotate(0deg) translateY(-60px); }
+.sun-ray:nth-child(2) { transform: rotate(45deg) translateY(-60px); }
+.sun-ray:nth-child(3) { transform: rotate(90deg) translateY(-60px); }
+.sun-ray:nth-child(4) { transform: rotate(135deg) translateY(-60px); }
+.sun-ray:nth-child(5) { transform: rotate(180deg) translateY(-60px); }
+.sun-ray:nth-child(6) { transform: rotate(225deg) translateY(-60px); }
+.sun-ray:nth-child(7) { transform: rotate(270deg) translateY(-60px); }
+.sun-ray:nth-child(8) { transform: rotate(315deg) translateY(-60px); }
+
+/* Rain Drops */
+.rainy {
+  position: relative;
+  width: 200px;
+  height: 150px;
+  margin: 20px auto;
+}
+
+.rain-cloud {
+  width: 150px;
+  height: 80px;
+  background: #bbb;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  position: relative;
+  margin: 0 auto 10px;
+  box-shadow: 20px 10px 0 #aaa, 40px 0 0 #ccc;
+}
+
+.raindrop {
+  position: absolute;
+  bottom: 0;
+  width: 3px;
+  height: 15px;
+  background: #00cfff;
+  border-radius: 50%;
+  opacity: 0.7;
+}
+
+/* Lightning Flash */
+.lightning-flash {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  background: white;
+  opacity: 0;
+  z-index: -1;
+}
+
+/* Wind Swirls */
+.swirl {
+  width: 60px;
+  height: 10px;
+  border-radius: 20px;
+  background: lightgray;
+  margin: 10px 0;
+}
+
+/* Snowflakes */
+.snow-container {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.snowflake {
+  color: white;
+  font-size: 1.5rem;
+  position: absolute;
+  top: -10px;
+  opacity: 0.8;
+}
+
+.snowflake:nth-child(odd) { 
+  color: #ccc;
+}
+.snowflake:nth-child(even) {
+  color: #ccc;
+ }
+
+
+.text-bg {
+  background: rgba(255, 255, 255, 0.4);
+  padding: 8px 12px;
+  border-radius: 10px;
+  margin: 5px auto;
+  width: fit-content;
+  color: #333;
+  font-weight: bold;
+  backdrop-filter: blur(5px);
+}
+
+
+img {
+  width: 100px;
+}
+
+.app-container {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #6ee7b7, #93c5fd); /* your gradient */
+}
+
+.weather-card {
+  width: 80%;  
+  max-width: 600px;
+  height: auto;
+  padding: 2rem;
+  border-radius: 20px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+  background: linear-gradient(to bottom, #374151, #d1d5db);
+}
